@@ -122,7 +122,7 @@ Build a one-screen landing page exactly like my Figma mockup [link]. Full-screen
 • Поставь в сторис
 
 {tg}`,
-    download: '', downloadLabel: 'Скачать GIF', files: 'Папка: 3 открытки в GIF'
+    download: 'files/okoshko-8-otkrytki-gif.zip', downloadLabel: 'Скачать GIF', files: 'Архив: 3 открытки в GIF, 13 МБ'
   },
   9: {
     topic: 'Чек-лист блога', label: 'визуал блога', title: 'Чек-лист: блог, который приводит заказы',
@@ -251,7 +251,7 @@ The person walks confidently down the street straight toward the camera, a light
 • Настройки → Обои → выбери фото и не увеличивай его
 
 {tg}`,
-    download: '', downloadLabel: 'Скачать PNG', files: 'Папка: 3 обоя 1170×2532 в PNG'
+    download: 'files/okoshko-13-oboi-png.zip', downloadLabel: 'Скачать PNG', files: 'Архив: 3 обоя в PNG, 9 МБ'
   },
   14: {
     topic: 'Кейс, который читают', label: 'портфолио', title: 'Кейс, который дочитывают до конца',

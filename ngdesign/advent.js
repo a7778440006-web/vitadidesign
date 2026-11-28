@@ -22,7 +22,7 @@
 
   var YEAR = 2026;
   var MONTHS = 'декабря';
-  var STORE = 'advent2026:opened';
+  var STORE = 'advent2026v2:opened'; // новый ключ: старые отметки «уже открыли» из тестов сброшены
 
   /* ---------- дни: цвет и вариант оформления (как в макете) ---------- */
   var MAP = ['g1', 'w1', 'r3', 'g1', 'w2', 'r4', 'g2', 'w1', 'r1', 'g5', 'w3', 'r1',
@@ -471,7 +471,7 @@
       '<div class="adv-hand">Пусть все твои мечты сбываются каждый день</div>' +
       '<img class="adv-ab orn" alt="" loading="lazy" src="' + IMG + 'ornaments.webp?v=3">' +
       '</div><div class="adv-clip gclip"><div class="adv-goat g2" aria-hidden="true"></div></div><canvas class="adv-fx" aria-hidden="true"></canvas></section>' +
-      '<div class="adv-more"><p>Больше полезного ищи<br>в <b>справочнике дизайнера</b></p><a class="adv-btn rd" href="' + esc(CFG.shpora) + '">Открыть</a></div></div>' +
+      '</div>' +
       '<footer class="adv-foot"><div class="l"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.site) + '" target="_blank" rel="noopener"><b>vitadi.design</b></a></div>' +
       '<a href="' + esc(CFG.privacy) + '">Политика конфиденциальности</a></footer>' +
       '</div>';
@@ -573,7 +573,7 @@
     var text = data.body ? mdHTML(data.body) : (data.text ? (/<[a-z]/i.test(data.text) ? data.text : '<p>' + nb(data.text) + '</p>') : '');
     var btns = '';
     if (data.figma) btns += '<a class="adv-btn dk" href="' + esc(data.figma) + '" target="_blank" rel="noopener">' + esc(data.figmaLabel || 'Ссылка в figma') + SV.arrow + '</a>';
-    if (data.download) btns += '<a class="adv-btn ol" href="' + esc(data.download) + '" target="_blank" rel="noopener" download>' + esc(data.downloadLabel || 'Скачать') + '</a>';
+    if (data.download) btns += '<a class="adv-btn ol" href="' + esc(/^https?:/.test(data.download) ? data.download : BASE + data.download) + '" target="_blank" rel="noopener" download>' + esc(data.downloadLabel || 'Скачать') + '</a>';
     return '<div class="ov"></div><canvas aria-hidden="true"></canvas>' +
       '<div class="box" role="dialog" aria-modal="true" aria-labelledby="adv-dlg-t"><div class="in">' +
       '<button type="button" class="x" aria-label="Закрыть">' + SV.close + '</button>' +

@@ -15,7 +15,7 @@
     privacy: 'https://vitadidesign.tilda.ws/shporadesign#/privacy',
     shpora: 'https://vitadidesign.tilda.ws/shporadesign',
     site: 'https://vk.ru/vitadi.design',
-    countdown: false, // false — на календаре «осталось немного», true — счётчик дней до Нового года
+    countdown: true,  // false — на календаре «осталось немного», true — счётчик дней до Нового года
     test: false       // true — учитывать test: 'open' / 'opened' в окошках (или ?advent_test=1 в адресе)
   }, window.ADVENT_CONFIG || {});
   var TEST = CFG.test || /[?&]advent_test=1/.test(location.search);

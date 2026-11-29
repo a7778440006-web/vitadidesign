@@ -15,7 +15,8 @@
     privacy: 'https://vitadidesign.tilda.ws/shporadesign#/privacy',
     shpora: 'https://vitadidesign.tilda.ws/shporadesign',
     site: 'https://vk.ru/vitadi.design',
-    countdown: true,  // false — на календаре «осталось немного», true — счётчик дней до Нового года
+    countdown: true, countdownDays: 31, // countdownDays — число на календаре вручную; убери (null), чтобы считать до Нового года автоматически
+     // false — на календаре «осталось немного», true — счётчик дней до Нового года
     test: false       // true — учитывать test: 'open' / 'opened' в окошках (или ?advent_test=1 в адресе)
   }, window.ADVENT_CONFIG || {});
   var TEST = CFG.test || /[?&]advent_test=1/.test(location.search);
@@ -427,6 +428,7 @@
   }
 
   function daysLeft() {
+    if (CFG.countdownDays != null) return CFG.countdownDays;
     var ny = Date.UTC(YEAR + 1, 0, 1, -3);
     return Math.max(0, Math.ceil((ny - now().getTime()) / 864e5));
   }

@@ -525,6 +525,20 @@
  .adv-ban2 .adv-goat{left:auto;right:calc(6 * var(--m));width:calc(170 * var(--m));height:calc(170 * var(--m))}
 }
 @media (prefers-reduced-motion:reduce){.adv-scene .hs{transition:none}}
+
+.adv-scene .hs .msg{position:absolute;left:50%;bottom:100%;margin-bottom:calc(10 * var(--k));transform:translate(-50%,10px) scale(.92);white-space:nowrap;
+ font-family:AdvCaveat,cursive;font-weight:700;font-size:calc(36 * var(--k));line-height:1;color:#ffe1a6;opacity:0;pointer-events:none;
+ text-shadow:0 0 14px rgba(255,170,70,.75),0 2px 10px rgba(0,0,0,.6);transition:opacity .6s ease .3s,transform .7s cubic-bezier(.22,1,.36,1) .3s;z-index:4;display:flex;align-items:center;gap:.2em}
+.adv-scene .hs .msg svg{width:.8em;height:.8em;filter:drop-shadow(0 0 6px rgba(255,80,60,.7))}
+.adv-scene .hs.on .msg{opacity:1;transform:translate(-50%,0) scale(1)}
+@container adv (max-width:699px){
+ .adv-scene .hs .msg{font-size:calc(24 * var(--m));margin-bottom:calc(6 * var(--m))}
+ .adv-ban2 .adv-shade.l{background:radial-gradient(90% 60% at 50% 42%,rgba(38,18,6,.62),rgba(38,18,6,.15) 75%,rgba(38,18,6,0))}
+ .adv-txt.l{left:0;right:0;width:auto;top:44%;transform:translateY(-50%);align-items:center;text-align:center;padding:0 calc(16 * var(--m))}
+ .adv-ban2 .adv-h1,.adv-ban2 .adv-hand{text-align:center}
+ .adv-ban2 .adv-btns{justify-content:center}
+ .adv-ban2 .adv-goat{left:50%;right:auto;margin-left:calc(-75 * var(--m));width:calc(150 * var(--m));height:calc(150 * var(--m))}
+}
 `;
 
   /* ---------- svg ---------- */
@@ -588,10 +602,13 @@
       (st === 'locked' ? '<span class="ok lk">откроется ' + d + ' ' + MONTHS + '</span>' : st === 'opened' ? '<span class="ok">уже открыто</span>' : '<span class="ok">открыть →</span>') + '</span>' +
       '</button>';
   }
+  var MSG = ['Мечтай смело', 'Пусть идеи приходят сами', 'Твори волшебство', 'Верь в себя', 'Пусть год будет тёплым'];
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.2 2.4h2.4C14 6.1 15.4 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="#e2413a"/></svg>';
   function housesHTML() {
     var h = '';
     HOUSES.forEach(function (b, i) {
       h += '<div class="hs" data-h="' + i + '" style="left:' + (b[0] / 17.92).toFixed(3) + '%;top:' + (b[1] / 7.68).toFixed(3) + '%;width:' + ((b[2] - b[0]) / 17.92).toFixed(3) + '%;height:' + ((b[3] - b[1]) / 7.68).toFixed(3) + '%">' +
+        '<span class="msg">' + esc(MSG[i]) + (i === 2 ? ' ' + HEART : '') + '</span>' +
         '<i class="glow"></i><img class="dk" alt="" src="' + IMG4 + 'h' + (i + 1) + '_dk.webp" draggable="false"><img class="lt" alt="" src="' + IMG4 + 'h' + (i + 1) + '_lit.webp" draggable="false"></div>';
     });
     return h;
@@ -623,7 +640,6 @@
       '<div class="sc"><div class="bgd" style="background-image:url(' + IMG4 + 'hero_dark.webp)"></div>' + housesHTML() + '</div>' +
       '<div class="vig"></div><i class="halo" aria-hidden="true"></i>' +
       '<div class="adv-txt top">' +
-      '<div class="tw">' + SV.star + '<span>твори волшебство</span>' + SV.star + '</div>' +
       '<h1 class="adv-h1">Адвент-календарь дизайнера</h1>' +
       '<div class="adv-hand">' + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'Коснись домика — фонарь зажжёт свет' : 'Возьми фонарь и поднеси к домику') + '</div>' +
       '</div>' +

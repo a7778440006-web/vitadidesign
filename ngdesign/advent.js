@@ -10,6 +10,8 @@
   var FONTS = BASE + 'fonts/';
   var IMG = BASE + 'img/';
   var IMG3 = BASE + 'img3/';
+  var IMG4 = BASE + 'img4/';
+  var HOUSES = [[190, 340, 440, 620], [465, 275, 675, 620], [748, 335, 1000, 622], [1045, 285, 1265, 620], [1312, 350, 1592, 620]];
   var CFG = Object.assign({
     vk: 'https://vk.ru/vitadi.design',
     tg: 'https://t.me/vitadidesign',
@@ -476,6 +478,53 @@
 .adv-card .nt .lock{position:absolute;right:-8%;top:-8%;width:42%;aspect-ratio:1;border-radius:50%;background:#fbf2df;box-shadow:0 2px 5px rgba(60,30,10,.3);display:flex;align-items:center;justify-content:center}
 .adv-card .nt .lock svg{width:62%;height:62%}
 .adv-card .big .ok.lk{color:#8e1b16}
+
+/* ===== v4 · главный экран с фонарём ===== */
+.adv-ban.adv-scene{height:calc(740 * var(--k));background:#120c08;cursor:none;touch-action:pan-y}
+.adv-scene .sc{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1792/768;transform:translate(-50%,7%)}
+.adv-scene .bgd{position:absolute;inset:0;background-size:100% 100%;transition:filter .6s}
+.adv-scene .sc.focus .bgd{filter:blur(2px) brightness(.72)}
+.adv-scene .hs{position:absolute;transform-origin:50% 92%;transition:transform .7s cubic-bezier(.22,1,.36,1);z-index:2}
+.adv-scene .hs img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.adv-scene .hs .lt{opacity:0;transition:opacity .9s ease .15s}
+.adv-scene .hs .glow{position:absolute;left:-30%;right:-30%;top:-20%;bottom:-25%;background:radial-gradient(closest-side,rgba(255,170,70,.45),rgba(255,140,40,0));opacity:0;transition:opacity .9s ease .15s}
+.adv-scene .hs.on{transform:translateY(-5%) scale(1.16);z-index:3}
+.adv-scene .hs.on .lt,.adv-scene .hs.on .glow{opacity:1}
+.adv-scene .hs.on .dk{opacity:.9}
+.adv-scene .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 70%,transparent 55%,rgba(10,6,4,.55));z-index:4}
+.adv-scene .halo{position:absolute;left:0;top:0;width:calc(520 * var(--k));height:calc(520 * var(--k));margin:calc(-260 * var(--k)) 0 0 calc(-260 * var(--k));border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,190,100,.34),rgba(255,160,60,.12) 45%,rgba(255,150,50,0));mix-blend-mode:screen;pointer-events:none;z-index:5;will-change:transform}
+.adv-scene .lamp{position:absolute;left:0;top:0;width:calc(118 * var(--k));height:auto;z-index:8;pointer-events:none;user-select:none;will-change:transform;
+ filter:drop-shadow(0 10px 18px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,170,70,.35));transform-origin:50% 0}
+.adv-scene .adv-shade,.adv-scene .adv-photo{display:none}
+.adv-txt.top{top:calc(44 * var(--k));transform:none;gap:calc(12 * var(--k));z-index:6;pointer-events:none}
+.adv-scene .adv-h1{font-size:calc(80 * var(--k));white-space:nowrap}
+.adv-scene .adv-hand{font-size:calc(34 * var(--k));color:#f3d9a8}
+.adv-scene .adv-fx{z-index:7}
+/* нижний баннер: подписка и кнопки */
+.adv-ban2 .sub{margin:calc(10 * var(--k)) 0 0;color:#fbf6ed;font-size:calc(22 * var(--k));line-height:1.25;font-weight:600}
+.adv-ban2 .adv-btns{display:flex;gap:12px;flex-wrap:wrap;text-shadow:none}
+.adv-ban2 .adv-btn.lt{background:#fbf6ed;border-color:#fbf6ed;color:#2d1710}
+.adv-ban2 .adv-btn.lt:hover{background:#fff;border-color:#fff}
+.adv-ban2 .adv-btn.ol2{border-color:#fbf6ed;color:#fbf6ed}
+.adv-ban2 .adv-btn.ol2:hover{background:#fbf6ed;color:#2d1710}
+.adv-ban2 .gclip{display:block}
+.adv-ban2 .adv-goat{left:auto;right:auto;left:44%;width:calc(260 * var(--k));height:calc(260 * var(--k))}
+.adv-sub{gap:0}
+@container adv (max-width:699px){
+ .adv-ban.adv-scene{height:calc(540 * var(--m))}
+ .adv-scene .sc{top:auto;bottom:0;height:auto;width:240%;transform:translate(-50%,6%)}
+ .adv-scene .lamp{width:calc(78 * var(--m))}
+ .adv-scene .halo{width:calc(300 * var(--m));height:calc(300 * var(--m));margin:calc(-150 * var(--m)) 0 0 calc(-150 * var(--m))}
+ .adv-txt.top{top:calc(36 * var(--m))}
+ .adv-scene .adv-h1{font-size:calc(52 * var(--m));white-space:normal}
+ .adv-scene .adv-hand{font-size:calc(24 * var(--m))}
+ .adv-ban.adv-ban2{height:calc(620 * var(--m))}
+ .adv-ban2 .sub{font-size:calc(17 * var(--m))}
+ .adv-ban2 .adv-btn{height:48px;padding:10px 16px}
+ .adv-ban2 .adv-goat{left:auto;right:calc(6 * var(--m));width:calc(170 * var(--m));height:calc(170 * var(--m))}
+}
+@media (prefers-reduced-motion:reduce){.adv-scene .hs{transition:none}}
 `;
 
   /* ---------- svg ---------- */
@@ -539,6 +588,14 @@
       (st === 'locked' ? '<span class="ok lk">откроется ' + d + ' ' + MONTHS + '</span>' : st === 'opened' ? '<span class="ok">уже открыто</span>' : '<span class="ok">открыть →</span>') + '</span>' +
       '</button>';
   }
+  function housesHTML() {
+    var h = '';
+    HOUSES.forEach(function (b, i) {
+      h += '<div class="hs" data-h="' + i + '" style="left:' + (b[0] / 17.92).toFixed(3) + '%;top:' + (b[1] / 7.68).toFixed(3) + '%;width:' + ((b[2] - b[0]) / 17.92).toFixed(3) + '%;height:' + ((b[3] - b[1]) / 7.68).toFixed(3) + '%">' +
+        '<i class="glow"></i><img class="dk" alt="" src="' + IMG4 + 'h' + (i + 1) + '_dk.webp" draggable="false"><img class="lt" alt="" src="' + IMG4 + 'h' + (i + 1) + '_lit.webp" draggable="false"></div>';
+    });
+    return h;
+  }
   function garHTML() {
     var rows = '', n = Math.ceil(24 / PER);
     for (var r = 0; r < n; r++) {
@@ -562,25 +619,27 @@
       '<div class="adv-in">' +
       '<div class="adv-blk">' +
       '<div class="adv-by"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
-      '<section class="adv-ban adv-hero" aria-label="Адвент-календарь дизайнера">' +
-      '<div class="adv-photo" style="background-image:url(' + IMG3 + 'hero.webp)"></div><div class="adv-shade"></div>' +
-      '<div class="adv-clip"><div class="adv-goat" aria-hidden="true"></div></div>' +
-      '<div class="adv-txt">' +
+      '<section class="adv-ban adv-hero adv-scene" aria-label="Адвент-календарь дизайнера">' +
+      '<div class="sc"><div class="bgd" style="background-image:url(' + IMG4 + 'hero_dark.webp)"></div>' + housesHTML() + '</div>' +
+      '<div class="vig"></div><i class="halo" aria-hidden="true"></i>' +
+      '<div class="adv-txt top">' +
       '<div class="tw">' + SV.star + '<span>твори волшебство</span>' + SV.star + '</div>' +
-      '<h1 class="adv-h1">Адвент-календарь<br>дизайнера</h1>' +
-      '<div class="adv-hand">24 подарка: шаблоны, промпты и дизайн-система</div>' +
-      '<div class="adv-tag">Декабрь ' + YEAR + '</div>' +
-      '</div><canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
+      '<h1 class="adv-h1">Адвент-календарь дизайнера</h1>' +
+      '<div class="adv-hand">' + (window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'Коснись домика — фонарь зажжёт свет' : 'Возьми фонарь и поднеси к домику') + '</div>' +
+      '</div>' +
+      '<img class="lamp" alt="" src="' + IMG4 + 'lamp.webp" draggable="false">' +
+      '<canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
       '<div class="adv-intro"><b>24 подарка уже висят на гирлянде.</b><span>Почти все можно открыть уже сейчас, а мешочки с замочком откроются в свой день.</span></div>' +
       '<div class="adv-gar">' + garHTML() + '</div>' +
       '<div class="adv-sub">' +
-      '<div class="adv-subh"><p>Подписывайся, впереди ещё много интересного</p><div class="adv-btns">' +
-      '<a class="adv-btn dk" href="' + esc(CFG.vk) + '" target="_blank" rel="noopener">ВКонтакте' + SV.arrow + '</a>' +
-      '<a class="adv-btn ol" href="' + esc(CFG.tg) + '" target="_blank" rel="noopener">Telegram' + SV.arrow + '</a></div></div>' +
-      '<section class="adv-ban adv-ban2" aria-label="Счастливого Нового года">' +
+'<section class="adv-ban adv-ban2" aria-label="Счастливого Нового года">' +
       '<div class="adv-photo" style="background-image:url(' + IMG3 + 'ban2.webp)"></div><div class="adv-shade l"></div>' +
       '<div class="adv-txt l"><h2 class="adv-h1">Счастливого<br>нового года!</h2>' +
-      '<div class="adv-hand">Пусть все твои мечты<br>сбываются каждый день</div></div>' +
+      '<div class="adv-hand">Пусть все твои мечты<br>сбываются каждый день</div>' +
+      '<p class="sub">Подписывайся, впереди ещё много интересного</p><div class="adv-btns">' +
+      '<a class="adv-btn lt" href="' + esc(CFG.vk) + '" target="_blank" rel="noopener">ВКонтакте' + SV.arrow + '</a>' +
+      '<a class="adv-btn ol2" href="' + esc(CFG.tg) + '" target="_blank" rel="noopener">Telegram' + SV.arrow + '</a></div></div>' +
+      '<div class="adv-clip gclip"><div class="adv-goat g2" aria-hidden="true"></div></div>' +
       '<canvas class="adv-fx" aria-hidden="true"></canvas></section>' +
       '</div>' +
       '<footer class="adv-foot"><div class="l"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
@@ -598,7 +657,7 @@
     host.innerHTML = ''; host.appendChild(root);
     root.innerHTML = pageHTML();
     ready = true;
-    bindCards(); initGoat(); initDust(); initDays();
+    bindCards(); initGoat(); initDust(); initDays(); initScene();
     window.addEventListener('resize', function () { var np = root.getBoundingClientRect().width < 700 ? 3 : 6; if (np !== PER) { PER = np; root.querySelector('.adv-gar').innerHTML = garHTML(); } });
   }
 
@@ -894,7 +953,7 @@
     heroDust = bd[0];
     bans.forEach(function (b, i) { b.__dust = bd[i]; });
     /* телефон: в главном баннере пыль плавно ездит туда-сюда по фону */
-    bd[0] && (function () {
+    false && bd[0] && (function () {
       var em = { last: null, scale: 1, glow: .2, step: 2.5, max: 3, life: 1.2 }, d = bd[0], t0 = performance.now(), on = false;
       function step(t) {
         if (!mobNow() || !vis[0] || document.hidden || (dlg && dlg.classList.contains('on'))) { on = false; em.last = null; return; }
@@ -909,7 +968,7 @@
     if ('IntersectionObserver' in window) bans.forEach(function (b, i) { new IntersectionObserver(function (en) { vis[i] = en[0].isIntersecting; }).observe(b); });
     bd.forEach(function (d, i) {
       (function next() {
-        setTimeout(function () { if (vis[i] && !document.hidden && !(dlg && dlg.classList.contains('on'))) { d.resize(); d.comet(); } next(); }, 1400 + Math.random() * 2600);
+        setTimeout(function () { if (i > 0 && vis[i] && !document.hidden && !(dlg && dlg.classList.contains('on'))) { d.resize(); d.comet(); } next(); }, 1400 + Math.random() * 2600);
       })();
     });
     function move(e) {
@@ -1075,6 +1134,52 @@
     }
     tree.addEventListener('mouseenter', batch);
     tree.addEventListener('click', batch);
+  }
+
+  /* ---------- главный экран: фонарь и домики ---------- */
+  function initScene() {
+    var ban = root.querySelector('.adv-scene'); if (!ban) return;
+    var lamp = ban.querySelector('.lamp'), halo = ban.querySelector('.halo'), sc = ban.querySelector('.sc');
+    var hs = [].slice.call(ban.querySelectorAll('.hs'));
+    var fine = !window.matchMedia || matchMedia('(pointer: fine)').matches;
+    var W = 0, H = 0, x = 0, y = 0, tx = 0, ty = 0, held = false, lastMove = 0, auto = 0, autoT = 0, active = -1, vis = true;
+    function size() { var r = ban.getBoundingClientRect(); W = r.width; H = r.height; }
+    function rest() { return { x: W * .05, y: H * .9 }; }
+    function centers() { var r = ban.getBoundingClientRect(); return hs.map(function (h) { var b = h.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height * .55, w: b.width }; }); }
+    size(); var p0 = rest(); x = tx = p0.x; y = ty = p0.y;
+    function local(e) { var r = ban.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    ban.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && !held) return; var p = local(e); tx = p.x; ty = p.y + lamp.offsetHeight * .35; held = true; lastMove = performance.now(); });
+    ban.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { held = false; } });
+    ban.addEventListener('pointerdown', function (e) { var p = local(e); tx = p.x; ty = p.y + lamp.offsetHeight * .35; held = true; lastMove = performance.now(); });
+    window.addEventListener('resize', size);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(ban);
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!vis || document.hidden) return;
+      var idle = t - lastMove > (fine ? 2500 : 1800);
+      if (idle) held = false;
+      var c = centers();
+      if (!held) {
+        if (t - lastMove > (fine ? 6000 : 2500)) { // автопилот: фонарь сам обходит домики
+          if (t > autoT) { auto = (auto + 1) % c.length; autoT = t + 2600; }
+          tx = c[auto].x; ty = c[auto].y + lamp.offsetHeight * .1;
+        } else { var r0 = rest(); tx = r0.x; ty = r0.y; }
+        var resting = !(t - lastMove > (fine ? 6000 : 2500));
+      }
+      x += (tx - x) * .12; y += (ty - y) * .12;
+      var lh = lamp.offsetHeight, lw = lamp.offsetWidth;
+      lamp.style.transform = 'translate(' + (x - lw / 2).toFixed(1) + 'px,' + (y - lh * .62).toFixed(1) + 'px) rotate(' + Math.max(-8, Math.min(8, (tx - x) * .05)).toFixed(2) + 'deg)';
+      halo.style.transform = 'translate(' + (x).toFixed(1) + 'px,' + (y - lh * .3).toFixed(1) + 'px)';
+      var best = -1, bd = 1e9;
+      if (!held && typeof resting !== 'undefined' && resting) c = [];
+      c.forEach(function (h, i) { var d = Math.hypot(h.x - x, h.y - (y - lh * .3)); if (d < h.w * .85 && d < bd) { bd = d; best = i; } });
+      if (best !== active) {
+        if (active >= 0) hs[active].classList.remove('on');
+        if (best >= 0) hs[best].classList.add('on');
+        sc.classList.toggle('focus', best >= 0); active = best;
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- коза ----------

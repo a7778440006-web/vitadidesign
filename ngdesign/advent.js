@@ -416,6 +416,59 @@
  .adv-card,.adv-card.wide{height:auto}
  .adv-card .tg{width:52%}.adv-card .tg .nm{font-size:24px}.adv-card .tg .tt{font-size:10.5px}.adv-card .tg .ok{font-size:15px}
 }
+
+/* ===== v3.1 · гирлянда ===== */
+.adv-txt{top:50%;transform:translateY(-50%)}
+.adv-bg .gl{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,200,110,.55) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(255,180,90,.35) 0 1.2px,transparent 1.8px);
+ background-size:46px 38px,71px 59px;background-position:0 0,23px 17px;animation:advTw 3.2s ease-in-out infinite alternate;opacity:.7}
+@keyframes advTw{0%{opacity:.35}100%{opacity:.8}}
+.adv-grid{display:none}
+.adv-gar{width:var(--gw);display:flex;flex-direction:column;gap:0;padding-bottom:40px}
+.adv-gar .row{position:relative;width:100%;height:calc(var(--gw) / 6 * 1.55)}
+.adv-gar .rope{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.adv-gar .bl{position:absolute;width:9px;height:9px;margin:-2px 0 0 -4.5px;border-radius:50%;background:var(--bc);
+ box-shadow:0 0 6px 2px var(--bc),0 0 18px 6px rgba(255,190,90,.35);animation:advBulb 2.6s ease-in-out var(--bd) infinite;pointer-events:none;z-index:1}
+@keyframes advBulb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.adv-card,.adv-card.wide{position:absolute;width:calc(var(--gw) / 6 * .66);height:auto;aspect-ratio:auto;margin-left:calc(var(--gw) / 6 * -.33);
+ background:none;box-shadow:none;border-radius:0;overflow:visible;transform:none;z-index:2;animation:none;grid-column:auto}
+.adv-card:hover{z-index:30}
+.adv-card .sw{display:block;position:relative;transform-origin:50% 0;animation:advIdle 6s ease-in-out var(--dl) infinite}
+.adv-card .str{display:block;width:2px;height:calc(var(--dr) * var(--gw) / 600);min-height:10px;margin:0 auto;background:#8a6a45}
+.adv-card .bag{position:relative;display:block;width:100%;height:auto;max-height:calc(var(--gw) / 6 * .95);object-fit:contain;filter:drop-shadow(0 10px 14px rgba(60,30,10,.28))}
+.adv-card .nt{position:absolute;right:-6%;bottom:6%;width:42%;aspect-ratio:1;border-radius:50%;transform:rotate(var(--r));
+ background:radial-gradient(circle at 50% 18%,#c9a77a 0 5%,transparent 6%),linear-gradient(#fbf2df,#efdcbc);box-shadow:0 3px 8px rgba(60,30,10,.3);
+ display:flex;align-items:center;justify-content:center}
+.adv-card .nt b{font-family:AdvFira,Impact,sans-serif;font-weight:900;font-size:calc(var(--gw) / 6 * .15);line-height:1;color:#8e1b16;margin-top:12%}
+.adv-card.opened .nt{background:radial-gradient(circle at 50% 18%,#c9a77a 0 5%,transparent 6%),linear-gradient(#e9f0dc,#cfdcb4)}
+.adv-card .big{position:absolute;left:50%;top:38%;width:150%;transform:translateX(-50%) rotate(-3deg) scale(.6);transform-origin:50% 0;opacity:0;pointer-events:none;
+ background:linear-gradient(180deg,#fbf2df,#efdcbc);clip-path:polygon(16% 0,84% 0,100% 14%,100% 100%,0 100%,0 14%);
+ padding:18% 9% 10%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#3b2414;
+ filter:drop-shadow(0 10px 18px rgba(60,30,10,.35));transition:opacity .25s,transform .35s cubic-bezier(.22,1.4,.36,1);z-index:5}
+.adv-card .big .ho{position:absolute;left:50%;top:6%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#c9a77a;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.adv-card .big .nm{position:static;font-family:AdvFira,Impact,sans-serif;font-weight:900;font-size:calc(var(--gw) / 6 * .2);line-height:.9;color:#8e1b16}
+.adv-card .big .tt{font-family:AdvFira,Impact,sans-serif;font-weight:900;font-size:calc(var(--gw) / 6 * .095);line-height:1.02;text-transform:uppercase;display:block;-webkit-line-clamp:unset;overflow:visible}
+.adv-card .big .ok{font-family:AdvCaveat,cursive;font-weight:700;font-size:calc(var(--gw) / 6 * .1);color:#4f6a2e;line-height:1}
+@media (hover:hover){
+ .adv-card:hover{transform:none;box-shadow:none}
+ .adv-card:hover .sw{animation:advSway 1.6s ease-in-out infinite}
+ .adv-card:hover .big{opacity:1;transform:translateX(-50%) rotate(-2deg) scale(1)}
+}
+.adv-card:focus-visible .big{opacity:1;transform:translateX(-50%) rotate(-2deg) scale(1)}
+.adv-card:focus-visible{box-shadow:none;outline:2px dashed #8e1b16;outline-offset:6px}
+@keyframes advIdle{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes advSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@container adv (max-width:699px){
+ .adv-gar .row{height:calc(var(--gw) / 3 * 1.6)}
+ .adv-card,.adv-card.wide{width:calc(var(--gw) / 3 * .7);margin-left:calc(var(--gw) / 3 * -.35)}
+ .adv-card .str{height:calc(var(--dr) * var(--gw) / 300)}
+ .adv-card .bag{max-height:calc(var(--gw) / 3 * 1)}
+ .adv-card .nt b{font-size:calc(var(--gw) / 3 * .16)}
+ .adv-card .big{display:none}
+ .adv-gar .bl{width:7px;height:7px;margin-left:-3.5px}
+}
+.adv .adv-card{margin-left:calc(var(--gw) / 6 * -.33)}
+@container adv (max-width:699px){.adv .adv-card{margin-left:calc(var(--gw) / 3 * -.35)}}
+@media (prefers-reduced-motion:reduce){.adv-card .sw,.adv-gar .bl,.adv-bg .gl{animation:none!important}}
 `;
 
   /* ---------- svg ---------- */
@@ -461,15 +514,30 @@
   function nb(s) { return esc(s).replace(/(\d+-[а-яёa-z]+)/gi, '<span style="white-space:nowrap">$1</span>').replace(/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,2}) /g, '$1$2 ').replace(/ —/g, ' —'); }
 
   /* ---------- разметка ---------- */
+  var PER = 6;
+  function sagY(t) { return 5 + 2 * t * (1 - t) * 16; } // верёвка: % высоты ряда
   function cardHTML(d) {
     var st = stateOf(d), data = DAYS[d] || {};
-    var bag = ((d - 1) % 14) + 1, tilt = [-4, 3, -2, 4, -3, 2][d % 6];
+    var i = (d - 1) % PER, t = (i + .5) / PER;
+    var bag = ((d - 1) % 12) + 1, drop = [6, 11, 4, 9, 7, 12, 5, 10][d % 8], tilt = [-6, 4, -3, 5, -4, 3][d % 6];
     var label = 'Окошко ' + d + ': ' + (data.topic || 'подарок');
-    return '<button type="button" class="adv-card ' + st + '" data-day="' + d + '" id="adv-day-' + d + '" data-topic="' + esc(data.topic || '') + '" aria-label="' + esc(label) + '">' +
-      '<img class="bag" alt="" loading="lazy" src="' + IMG3 + 'bag' + (bag < 10 ? '0' : '') + bag + '.webp">' +
-      '<span class="tg" style="--r:' + tilt + 'deg"><i class="ho"></i><b class="nm">' + d + '</b><span class="tt">' + esc(data.topic || 'Подарок') + '</span>' +
-      (st === 'opened' ? '<span class="ok">открыто</span>' : '') + '</span>' +
+    return '<button type="button" class="adv-card ' + st + '" data-day="' + d + '" id="adv-day-' + d + '" data-topic="' + esc(data.topic || '') + '" aria-label="' + esc(label) + '"' +
+      ' style="left:' + (t * 100).toFixed(2) + '%;top:' + sagY(t).toFixed(2) + '%;--dr:' + drop + ';--dl:' + (-(d % 5) * .37).toFixed(2) + 's">' +
+      '<span class="sw"><i class="str"></i><img class="bag" alt="" loading="lazy" src="' + IMG3 + 'cut' + (bag < 10 ? '0' : '') + bag + '.webp">' +
+      '<span class="nt" style="--r:' + tilt + 'deg"><b>' + d + '</b></span></span>' +
+      '<span class="big"><i class="ho"></i><b class="nm">' + d + '</b><span class="tt">' + esc(data.topic || 'Подарок') + '</span>' +
+      (st === 'opened' ? '<span class="ok">уже открыто</span>' : '<span class="ok">открыть →</span>') + '</span>' +
       '</button>';
+  }
+  function garHTML() {
+    var rows = '', n = Math.ceil(24 / PER);
+    for (var r = 0; r < n; r++) {
+      var bulbs = '';
+      for (var k = 0; k <= 16; k++) { var t = k / 16; bulbs += '<i class="bl" style="left:' + (t * 100).toFixed(2) + '%;top:' + sagY(t).toFixed(2) + '%;--bd:' + (Math.random() * 3).toFixed(2) + 's;--bc:' + ['#ffd27a', '#ffb347', '#fff1c1', '#ffcf8a'][k % 4] + '"></i>'; }
+      var cards = ''; for (var d = r * PER + 1; d <= Math.min(24, (r + 1) * PER); d++) cards += cardHTML(d);
+      rows += '<div class="row"><svg class="rope" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 50 Q500 ' + (50 + 2 * 160) + ' 1010 50" fill="none" stroke="#8a6a45" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M-10 46 Q500 ' + (46 + 2 * 160) + ' 1010 46" fill="none" stroke="#3f5a2a" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"/></svg>' + bulbs + cards + '</div>';
+    }
+    return rows;
   }
 
   function daysLeft() {
@@ -479,8 +547,8 @@
   }
 
   function pageHTML() {
-    var cards = ''; for (var d = 1; d <= 24; d++) cards += cardHTML(d);
-    return '<div class="adv-bg"></div><canvas class="adv-dust" aria-hidden="true"></canvas>' +
+    PER = root && root.getBoundingClientRect().width < 700 ? 3 : 6;
+    return '<div class="adv-bg"><i class="gl"></i></div><canvas class="adv-dust" aria-hidden="true"></canvas>' +
       '<div class="adv-in">' +
       '<div class="adv-blk">' +
       '<div class="adv-by"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
@@ -493,16 +561,16 @@
       '<div class="adv-hand">24 подарка: шаблоны, промпты и дизайн-система</div>' +
       '<div class="adv-tag">Декабрь ' + YEAR + '</div>' +
       '</div><canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
-      '<div class="adv-intro"><b>Все окошки уже открыты — выбирай любой мешочек.</b><span>На бирке — номер и тема подарка.</span></div>' +
-      '<div class="adv-grid">' + cards + '</div>' +
+      '<div class="adv-intro"><b>24 подарка уже висят на гирлянде.</b><span>Выбирай любой мешочек и открывай в любом порядке.</span></div>' +
+      '<div class="adv-gar">' + garHTML() + '</div>' +
       '<div class="adv-sub">' +
-      '<div class="adv-subh"><p>Анонс каждого окошка выходит роликом.<span class="b"> Подпишись, чтобы не пропустить.</span></p><div class="adv-btns">' +
+      '<div class="adv-subh"><p>Подписывайся, впереди ещё много интересного</p><div class="adv-btns">' +
       '<a class="adv-btn dk" href="' + esc(CFG.vk) + '" target="_blank" rel="noopener">ВКонтакте' + SV.arrow + '</a>' +
       '<a class="adv-btn ol" href="' + esc(CFG.tg) + '" target="_blank" rel="noopener">Telegram' + SV.arrow + '</a></div></div>' +
       '<section class="adv-ban adv-ban2" aria-label="Счастливого Нового года">' +
       '<div class="adv-photo" style="background-image:url(' + IMG3 + 'ban2.webp)"></div><div class="adv-shade l"></div>' +
       '<div class="adv-txt l"><h2 class="adv-h1">Счастливого<br>нового года!</h2>' +
-      '<div class="adv-hand">Пусть все твои мечты сбываются каждый день</div></div>' +
+      '<div class="adv-hand">Пусть все твои мечты<br>сбываются каждый день</div></div>' +
       '<canvas class="adv-fx" aria-hidden="true"></canvas></section>' +
       '</div>' +
       '<footer class="adv-foot"><div class="l"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
@@ -517,10 +585,11 @@
     if (!host) { host = document.createElement('div'); host.id = 'advent'; (SCRIPT && SCRIPT.parentNode ? SCRIPT.parentNode.insertBefore(host, SCRIPT) : document.body.appendChild(host)); }
     if (!document.getElementById('adv-css')) { var st = document.createElement('style'); st.id = 'adv-css'; st.textContent = CSS; document.head.appendChild(st); }
     root = document.createElement('div'); root.className = 'adv';
-    root.innerHTML = pageHTML();
     host.innerHTML = ''; host.appendChild(root);
+    root.innerHTML = pageHTML();
     ready = true;
     bindCards(); initGoat(); initDust(); initDays();
+    window.addEventListener('resize', function () { var np = root.getBoundingClientRect().width < 700 ? 3 : 6; if (np !== PER) { PER = np; root.querySelector('.adv-gar').innerHTML = garHTML(); } });
   }
 
   function refresh() {
@@ -549,7 +618,7 @@
     cal.addEventListener('animationend', function (e) { if (e.animationName === 'advCalTap') cal.classList.remove('tap'); });
   }
   function bindCards() {
-    var grid = root.querySelector('.adv-grid');
+    var grid = root.querySelector('.adv-gar');
     grid.addEventListener('animationend', function (e) { if (e.animationName === 'advShake') e.target.classList.remove('shake'); });
     grid.addEventListener('click', function (e) {
       var c = e.target.closest && e.target.closest('.adv-card'); if (!c) return;

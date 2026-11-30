@@ -56,7 +56,7 @@ Use my photo as a face reference: keep my facial features, eye shape and color, 
 ## Важно
 Без логотипа и шрифта игры — только стиль. Так картинку не заблокируют.
 
-Условия сервисов могут меняться — проверь бесплатный тариф перед генерацией.
+*Условия сервисов могут меняться — проверь бесплатный тариф перед генерацией.
 
 {tg}`
   },
@@ -125,35 +125,24 @@ Build a one-screen landing page exactly like my Figma mockup [link]. Full-screen
     download: 'files/okoshko-8-otkrytki-gif.zip', downloadLabel: 'Скачать GIF', files: 'Архив: 3 открытки в GIF, 13 МБ'
   },
   9: {
-    topic: 'Чек-лист блога', label: 'визуал блога', title: 'Чек-лист: блог, который приводит заказы',
-    body: `Задача — чтобы блог приводил заявки, а не просто был красивым. Пройдись по пунктам: каждое «нет» — место, где теряются люди.
+    topic: 'Мелочи в макете', label: 'figma', title: '10 мелочей, которые делают макет аккуратнее',
+    body: `Ничего сложного — просто пройдись по макету перед тем, как показать его. Каждая мелочь занимает минуту.
 
-## 1. Профиль за 3 секунды
-☐  Из имени и описания понятно, кто ты и чем полезен
-☐  Есть одно главное действие: написать или отправить кодовое слово
-☐  Аватар узнаётся даже в маленьком кружке
+## Проверь
+☐  Все слои названы, нет «Frame 247» и «Rectangle 18»
+☐  Отступы кратны 4 или 8, а не 13 и 27
+☐  Тексты выровнены по одной линии
+☐  Одинаковые элементы — одинаковой высоты
+☐  Нет лишних скрытых слоёв
+☐  Цвета и шрифты из стилей, а не набраны вручную
+☐  Висячие предлоги перенесены на следующую строку
+☐  Кавычки «ёлочки» и длинное тире —
+☐  Картинки не растянуты и не размыты
+☐  Фреймы разложены по порядку, как пойдёт показ
 
-## 2. Единый стиль
-☐  2–3 фирменных цвета и 1–2 шрифта во всех публикациях
-☐  Заголовки на обложках стоят в одном месте и одного размера
-☐  Лента читается как одно целое, а не как набор случайных картинок
+## Бонус
+Сделай перерыв 10 минут и посмотри на макет свежим взглядом — заметишь ещё пару мелочей.
 
-## 3. Обложки и заголовки
-☐  Заголовок читается на телефоне в вытянутой руке
-☐  В заголовке польза или боль зрителя, а не просто название темы
-☐  На обложке не больше 5–7 слов
-
-## 4. Контент ведёт к действию
-☐  В каждом ролике понятно, что сделать дальше
-☐  Есть кейсы: задача → решение → результат в цифрах
-☐  Есть отзывы и цифры, которые можно проверить
-
-## 5. Навигация
-☐  Закреп отвечает на три вопроса: кто ты, что делаешь, где тебя найти
-☐  Закреплённые разделы: обо мне, кейсы, полезное, контакты
-☐  Контакты находятся за два касания
-
-## Посчитай «да». Меньше 10 из 15 — начни с профиля и обложек: их видят первыми.
 {tg}`
   },
   10: {
@@ -304,7 +293,7 @@ The person walks confidently down the street straight toward the camera, a light
 ## Как сочетать
 Один шрифт для заголовков + один для текста. Антиква + гротеск — безопасная пара.
 
-Условия и лицензии могут меняться — перед использованием проверь их на сайте шрифта.
+*Условия и лицензии могут меняться — перед использованием проверь их на сайте шрифта.
 
 {tg}`
   },
@@ -371,94 +360,72 @@ Build the first screen exactly like my Figma mockup [link]. Marble background, h
 ## Как пользоваться
 Ищи не «красиво», а решение задачи: «онбординг фитнес-приложения», «форма записи». Сохраняй 3–5 рефов на экран, а не 50.
 
-Условия и тарифы сервисов могут меняться — проверь их на сайте перед использованием.
+*Условия и тарифы сервисов могут меняться — проверь их на сайте перед использованием.
 
 {tg}`
   },
   19: {
-    topic: 'Ты в атмосфере люкса', label: 'нейрофото', title: '10 промптов: ты в атмосфере люкса',
-    media: 'd19',
-    body: `Задача — фото для аватара и обложек без студии и выездной съёмки. Загрузи свои фото и выбери атмосферу.
+    topic: 'Промпты для UX/UI', label: 'ux/ui', title: '10 промптов для UX/UI-дизайнера',
+    body: `Нейросеть не заменит дизайнера, но сэкономит время на рутине. Вставь промпт, замени [скобки] на свою задачу — тоже по-английски.
 
-## Что загрузить
-• 1–2 фото при дневном свете: лицо целиком, без фильтров и очков
-• Для кадров в полный рост — фото в полный рост
+## 1. Вопросы к брифу
+I am designing [product] for [audience]. List 15 questions I should ask the client before starting, grouped by business goals, users, content and technical limits.
 
-## Начало каждого промпта
-Use my photo as a face reference: keep my facial features, skin tone, eye color and hairstyle exactly. Photorealistic photo, natural skin texture, no retouching, no text, no logos.
-Дальше допиши одну из атмосфер. Вместо [скобок] — своё, по-английски.
+## 2. Пользовательский путь
+Describe the step-by-step user flow for [task, e.g. booking a haircut] in a mobile app. Mark each step where users may get stuck and why.
 
-## 1. Лобби отеля
-Me in a tailored [color] outfit standing in a grand hotel lobby with marble floors, a crystal chandelier and warm golden light. Shot on a 50mm lens, f/2, vertical 4:5.
+## 3. Анализ конкурентов
+Compare the onboarding of [app 1], [app 2] and [app 3]: number of screens, what they ask first, how they show value. Give me a table and 3 takeaways.
 
-## 2. Яхта на закате
-Me on the deck of a white yacht at sunset, linen shirt, wind in my hair, calm sea and coastline behind. Warm golden-hour light, 35mm lens, vertical 4:5.
+## 4. Тексты на кнопках
+Suggest 5 short button labels for [action] in [product]. Clear, active verbs, no more than 3 words each.
 
-## 3. Пентхаус с видом на город
-Me sitting in a modern penthouse with floor-to-ceiling windows and a night city skyline, a glass of champagne in my hand, soft lamp light. 35mm lens, f/1.8.
+## 5. Пустое состояние
+Write 3 variants of an empty-state message for [screen, e.g. no orders yet]: a short title, one line of text and a button label.
 
-## 4. Кафе в Париже
-Me at a small table of a Parisian café with a croissant and an espresso, classic Haussmann buildings behind, soft morning light, film photo look.
+## 6. Ошибки в форме
+Write friendly error messages for a [form type] form: empty field, wrong email, weak password, server error. Each one says what to do next.
 
-## 5. Частный самолёт
-Me in a cream leather seat of a private jet, a laptop on the table, clouds in the window, soft daylight, editorial travel photo.
+## 7. Сценарий юзабилити-теста
+Write a 20-minute usability test script for [prototype]: intro, 4 tasks with success criteria and 5 follow-up questions.
 
-## 6. Шале в горах
-Me in a cozy knit sweater by a stone fireplace in a mountain chalet, snowy peaks in the window, warm firelight, 50mm lens.
+## 8. Проверка доступности
+Here is my screen description: [colors, font sizes, buttons]. Check it against WCAG basics: contrast, tap target size, text size. List the problems.
 
-## 7. Кабриолет на побережье
-Me driving a vintage convertible with no brand logos along a coastal road in the south of France, sunglasses, silk scarf, sunny day, cinematic shot.
+## 9. Состояния компонента
+List all the states I should design for a [component, e.g. text field]: default, hover, focus, filled, error, disabled and others.
 
-## 8. Вечер в опере
-Me in an elegant evening outfit on a red velvet balcony of an opera house, gold details, soft stage light. 85mm lens, f/2.
-
-## 9. Новогодний приём
-Me at a luxury New Year party in a ballroom with gold decor and champagne, bokeh lights behind, holding a glass, festive editorial photo.
-
-## 10. Премиальный кабинет
-Me working at a wooden desk in a premium office with bookshelves, a laptop and a cup of coffee, soft window light, portrait.
-
-## Если лицо не похоже
-• Добавь второе фото с другим ракурсом
-• Допиши: «Do not change my age or face shape»
-• Перегенерируй 2–3 раза — это нормально
+## 10. Разбор экрана
+I'll describe my screen: [description]. Act as a senior UX designer and give me 5 specific improvements, each with a reason.
 
 ## Важно
-Без логотипов брендов на одежде, машинах и бутылках. Не выдавай ИИ-фото за реальную поездку.
+Проверяй ответы: нейросеть может уверенно ошибаться. Решения по-прежнему принимаешь ты.
 
 {tg}`
   },
   20: {
-    topic: 'Правила обложки Reels', label: 'обложки', title: '7 правил обложки для Reels',
-    body: `Задача — обложка, по которой с первого взгляда понятно, о чём ролик, и хочется нажать.
+    topic: 'Ты — новогодний эльф', label: 'нейровидео', title: 'Ты — эльф, который поздравляет с Новым годом',
+    body: `Смешная открытка, которую хочется переслать всем друзьям: твоё лицо в образе эльфа, который танцует и машет в камеру.
 
-## 1. Заголовок — 3–5 слов
-Крупно, одной мыслью. Если не читается с телефона в вытянутой руке — сокращай.
+## Что загрузить
+• Селфи при дневном свете, лицо целиком, без фильтров
 
-## 2. Текст — в центре
-В сетке профиля обложка обрезается по краям. Держи заголовок и лицо в центральной зоне.
+## Шаг 1. Кадр с эльфом
+Use my photo as a face reference: keep my facial features, eye color and smile. Turn me into a cheerful Christmas elf: green velvet outfit with a red collar, pointy ears, a striped hat with a bell. Cozy Santa's workshop behind me with gifts, garlands and warm lights. Playful 3D cartoon style, big friendly eyes, vertical 9:16, no text, no logos.
 
-## 3. Лицо или результат
-Крупное лицо с эмоцией или готовый результат: «до / после», экран, макет.
+## Шаг 2. Оживить кадр
+Загрузи картинку в нейросеть для видео как первый кадр и напиши:
+The elf waves at the camera, does a funny little dance and throws confetti, the bell on the hat jingles, snow falls softly, the camera slowly zooms in. Keep the face and the cartoon style, 5 seconds, no text.
 
-## 4. Контраст
-Светлый текст на тёмном или наоборот. Под текстом — плашка или затемнение, если фон пёстрый.
+Промпты на английском — так нейросеть точнее понимает детали.
 
-## 5. Один стиль для всех
-1–2 шрифта, 2–3 цвета, заголовок всегда на одном месте. Лента читается как одно целое.
+## Как собрать открытку
+• Наложи титр «С Новым годом!» и весёлую музыку
+• Отправь друзьям или поставь в сторис
 
-## 6. Польза в заголовке
-Не название темы, а то, что получит зритель.
-
-## 7. Проверка
-Уменьши обложку до размера ногтя. Понятно, о чём ролик? Готово.
-
-## Формулы заголовков
-• Как сделать [результат] за [время]
-• [N] ошибок в [теме]
-• До / после: [что]
-• Не делай так в [теме]
-• [Тема] без [боли]
+## Если лицо не похоже
+• Добавь второе фото с другого ракурса
+• Перегенерируй 2–3 раза — это нормально
 
 {tg}`
   },

@@ -469,10 +469,18 @@
 .adv .adv-card{margin-left:calc(var(--gw) / 6 * -.33)}
 @container adv (max-width:699px){.adv .adv-card{margin-left:calc(var(--gw) / 3 * -.35)}}
 @media (prefers-reduced-motion:reduce){.adv-card .sw,.adv-gar .bl,.adv-bg .gl{animation:none!important}}
+
+.adv-dlg .tgx{font-size:18px;line-height:1.3;font-weight:600;color:#2d1710}
+.adv-dlg .tgx a{color:#d7261e;text-decoration:underline}
+.adv-card.locked .bag{filter:grayscale(.25) brightness(.92) drop-shadow(0 10px 14px rgba(60,30,10,.28))}
+.adv-card .nt .lock{position:absolute;right:-8%;top:-8%;width:42%;aspect-ratio:1;border-radius:50%;background:#fbf2df;box-shadow:0 2px 5px rgba(60,30,10,.3);display:flex;align-items:center;justify-content:center}
+.adv-card .nt .lock svg{width:62%;height:62%}
+.adv-card .big .ok.lk{color:#8e1b16}
 `;
 
   /* ---------- svg ---------- */
   var SV = {
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="#8e1b16"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#8e1b16" stroke-width="2.4"/></svg>',
     star: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C9.1 6.9 9.1 6.9 16 8C9.1 9.1 9.1 9.1 8 16C6.9 9.1 6.9 9.1 0 8C6.9 6.9 6.9 6.9 8 0Z" fill="#FFCF3A"/></svg>',
     hand: '<svg class="d" viewBox="0 0 50 60" aria-hidden="true"><path d="M45.38 1.98C45.17 1.12 45.69.26 46.55.05c.86-.21 1.73.31 1.94 1.17L46.93 1.6zM23.73 28.04l-.5 1.52zM46.93 1.6l1.55-.38c1.9 7.74.06 16.18-4.47 22.03-4.59 5.92-11.97 9.2-20.79 6.31l.5-1.52.5-1.52c7.39 2.42 13.4-.25 17.26-5.23 3.92-5.06 5.57-12.5 3.9-19.31zM23.73 28.04l-.5 1.52c-5.29-1.73-8.47-4.29-9.87-7.17-1.42-2.92-.86-5.9.78-7.98 1.62-2.05 4.33-3.25 7.19-2.61 2.87.65 5.47 3.06 7.18 7.37l-1.49.59-1.49.59c-1.47-3.7-3.4-5.08-4.9-5.42-1.53-.34-3.04.28-3.98 1.47-.92 1.16-1.26 2.84-.41 4.6.88 1.8 3.15 3.94 7.99 5.52zm3.29-8.28l1.49-.59c2.61 6.58 2.64 13.16.17 19.07-2.47 5.89-7.36 10.97-14.35 14.7l-.75-1.41-.75-1.41c6.48-3.46 10.78-8.03 12.9-13.11 2.12-5.06 2.14-10.77-.19-16.65zM0 56.35l11.97-14.07 6.2 17.4z" fill="#FBF6ED"/></svg>',
     handM: '<svg class="mb" viewBox="0 0 36 63" aria-hidden="true"><path d="M6.29 2.72C5.56 2.46 5.18 1.66 5.43.93 5.69.21 6.49-.18 7.22.08l-.47 1.32zM15.08 31.46l.87 1.09zM6.75 1.4l.47-1.32c6.66 2.35 12.01 7.81 14.15 14.01 2.16 6.28 1.01 13.33-5.41 18.46l-.87-1.09-.87-1.09c5.39-4.31 6.33-10.07 4.51-15.36C16.87 9.63 12.15 4.79 6.29 2.72zm8.33 30.06l.87 1.09c-3.86 3.08-7.29 4.19-10.09 3.83-2.85-.36-4.78-2.22-5.52-4.44-.73-2.19-.31-4.78 1.55-6.58 1.87-1.81 4.91-2.56 8.93-1.74l-.28 1.37-.28 1.37c-3.46-.71-5.43.05-6.42 1.01-1 .97-1.27 2.4-.84 3.68.42 1.25 1.5 2.33 3.22 2.55 1.77.23 4.46-.42 7.99-3.24zm-4.54-6.47l.28-1.37c6.17 1.27 11.07 4.46 14.25 9.19 3.17 4.72 4.53 10.85 3.87 17.89l-1.39-.13-1.39-.13c.62-6.53-.67-11.99-3.4-16.06-2.73-4.06-6.97-6.87-12.49-8.01zm14.01 37.81l-4.53-15.52 15.7 3.84z" fill="#FBF6ED"/></svg>',
@@ -507,7 +515,8 @@
   function stateOf(d) {
     var data = DAYS[d] || {}, t = TEST ? data.test : '';
     if (t === 'opened') return 'opened';
-    return opened().indexOf(d) >= 0 ? 'opened' : 'closed'; // все окошки доступны сразу: «тема» → после открытия «уже открыли»
+    if (LOCK.indexOf(d) >= 0 && !TEST && now() < dayStart(d)) return 'locked'; // эти окошки открываются в 00:00 МСК своего дня
+    return opened().indexOf(d) >= 0 ? 'opened' : 'closed';
   }
   function plural(n, a, b, c) { n = Math.abs(n) % 100; var n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -515,6 +524,7 @@
 
   /* ---------- разметка ---------- */
   var PER = 6;
+  var LOCK = CFG.lock || [5, 11, 16, 20, 24];
   function sagY(t) { return 5 + 2 * t * (1 - t) * 16; } // верёвка: % высоты ряда
   function cardHTML(d) {
     var st = stateOf(d), data = DAYS[d] || {};
@@ -524,9 +534,9 @@
     return '<button type="button" class="adv-card ' + st + '" data-day="' + d + '" id="adv-day-' + d + '" data-topic="' + esc(data.topic || '') + '" aria-label="' + esc(label) + '"' +
       ' style="left:' + (t * 100).toFixed(2) + '%;top:' + sagY(t).toFixed(2) + '%;--dr:' + drop + ';--dl:' + (-(d % 5) * .37).toFixed(2) + 's">' +
       '<span class="sw"><i class="str"></i><img class="bag" alt="" loading="lazy" src="' + IMG3 + 'cut' + (bag < 10 ? '0' : '') + bag + '.webp">' +
-      '<span class="nt" style="--r:' + tilt + 'deg"><b>' + d + '</b></span></span>' +
+      '<span class="nt" style="--r:' + tilt + 'deg"><b>' + d + '</b>' + (st === 'locked' ? '<i class="lock">' + SV.lock + '</i>' : '') + '</span></span>' +
       '<span class="big"><i class="ho"></i><b class="nm">' + d + '</b><span class="tt">' + esc(data.topic || 'Подарок') + '</span>' +
-      (st === 'opened' ? '<span class="ok">уже открыто</span>' : '<span class="ok">открыть →</span>') + '</span>' +
+      (st === 'locked' ? '<span class="ok lk">откроется ' + d + ' ' + MONTHS + '</span>' : st === 'opened' ? '<span class="ok">уже открыто</span>' : '<span class="ok">открыть →</span>') + '</span>' +
       '</button>';
   }
   function garHTML() {
@@ -561,7 +571,7 @@
       '<div class="adv-hand">24 подарка: шаблоны, промпты и дизайн-система</div>' +
       '<div class="adv-tag">Декабрь ' + YEAR + '</div>' +
       '</div><canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
-      '<div class="adv-intro"><b>24 подарка уже висят на гирлянде.</b><span>Выбирай любой мешочек и открывай в любом порядке.</span></div>' +
+      '<div class="adv-intro"><b>24 подарка уже висят на гирлянде.</b><span>Почти все можно открыть уже сейчас, а мешочки с замочком откроются в свой день.</span></div>' +
       '<div class="adv-gar">' + garHTML() + '</div>' +
       '<div class="adv-sub">' +
       '<div class="adv-subh"><p>Подписывайся, впереди ещё много интересного</p><div class="adv-btns">' +
@@ -628,6 +638,7 @@
   function activate(d, c) {
     c = c || root.querySelector('#adv-day-' + d);
     var st = stateOf(d);
+    if (st === 'locked') { shake(c); try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (e) {} return; }
     openDialog(d, c);
   }
 
@@ -639,7 +650,7 @@
     row.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var d = +b.getAttribute('data-go'), c = root.querySelector('#adv-day-' + d);
-      openDialog(d, c);
+      activate(d, c);
     });
   }
 
@@ -652,7 +663,7 @@
       function flush() { if (buf.length) { out.push('<p>' + buf.join('<br>') + '</p>'); buf = []; } }
       lines.forEach(function (ln) {
         var t = ln.trim(); if (!t) return;
-        if (t === '{tg}') { flush(); out.push(TG); return; }
+        if (t === '{tg}') { flush(); return; }
         var im = t.match(/^\{img:([\w-]+)\}$/);
         if (im) { flush(); out.push('<img class="ex" loading="lazy" alt="" src="' + DAYDIR + im[1] + '.webp">'); return; }
         if (t.indexOf('## ') === 0) buf.push('<b>' + nb(t.slice(3)) + '</b>'); else buf.push(nb(t));
@@ -668,7 +679,7 @@
     if (data.site) {
       media = '<div class="pv site"><iframe src="' + esc(data.site) + '" title="Превью сайта" loading="lazy"></iframe>' +
         (img ? '<img class="poster" src="' + esc(img) + '" alt="">' : '') +
-        '<a class="adv-btn rd open" href="' + esc(data.site) + '" target="_blank" rel="noopener">Открыть сайт' + SV.arrow + '</a></div>';
+        '</div>';
     } else if (img) media = /\.(mp4|webm|mov)(\?|$)/i.test(img)
       ? '<div class="pv"><video src="' + esc(img) + '" autoplay muted loop playsinline></video></div>'
       : '<div class="pv"><img src="' + esc(img) + '" alt=""></div>';
@@ -686,6 +697,7 @@
       (text ? '<div class="tx">' + text + '</div>' : '') +
       (btns ? '<div class="gt"><div>' + esc(data.getLabel || 'Получить файлы') + '</div><div class="bt">' + btns +
         (data.files ? '<span class="meta">' + esc(data.files) + '</span>' : '') + '</div></div>' : '') +
+      '<div class="tgx">Подписывайся: рассказываю больше полезного в Telegram<br><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener">t.me/vitadidesign</a></div>' +
       '</div></div></div>';
   }
   function openDialog(d, card) {

@@ -9,6 +9,7 @@
   var BASE = (SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/[^\/]*$/, '') : 'https://a7778440006-web.github.io/vitadidesign/ngdesign/');
   var FONTS = BASE + 'fonts/';
   var IMG = BASE + 'img/';
+  var IMG3 = BASE + 'img3/';
   var CFG = Object.assign({
     vk: 'https://vk.ru/vitadi.design',
     tg: 'https://t.me/vitadidesign',
@@ -355,6 +356,66 @@
 @media (prefers-reduced-motion:reduce){
  .adv-card.shake,.adv-card .gf img{animation:none!important}
 }
+
+/* ===== v3 · тёплый стиль: мешочки, лампа, гирлянды ===== */
+.adv{background:#f4ead9}
+.adv-bg{background:radial-gradient(1200px 600px at 50% 0,rgba(255,196,120,.28),transparent 70%),linear-gradient(#f6eddd,#efe2cc);background-size:auto}
+.adv-ban{background:#3b2414;box-shadow:none;border-radius:20px;overflow:hidden;height:calc(640 * var(--k))}
+.adv-photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.adv-ban2 .adv-photo{background-position:right center}
+.adv-shade{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 34%,rgba(38,18,6,.55),rgba(38,18,6,.15) 70%,rgba(38,18,6,0))}
+.adv-shade.l{background:linear-gradient(90deg,rgba(38,18,6,.55),rgba(38,18,6,.25) 45%,rgba(38,18,6,0) 65%)}
+.adv-txt{position:absolute;left:0;right:0;top:calc(70 * var(--k));display:flex;flex-direction:column;align-items:center;gap:calc(18 * var(--k));z-index:5;text-shadow:0 2px 18px rgba(30,12,4,.45)}
+.adv-txt.l{left:calc(80 * var(--k));right:auto;top:50%;transform:translateY(-50%);align-items:flex-start;width:calc(560 * var(--k))}
+.adv-hero .tw,.adv-hero .adv-h1,.adv-hero .adv-hand,.adv-ban2 .adv-h1,.adv-ban2 .adv-hand,.adv-tag{position:static;transform:none}
+.adv-hero .tw{font-size:calc(20 * var(--k));gap:calc(10 * var(--k))}
+.adv-hero .adv-h1{font-size:calc(96 * var(--k));line-height:.95}
+.adv-ban2 .adv-h1{font-size:calc(84 * var(--k));line-height:.95;text-align:left}
+.adv-hand{font-size:calc(40 * var(--k))}
+.adv-ban2 .adv-hand{text-align:left;font-size:calc(36 * var(--k));width:auto}
+.adv-hero .adv-hand{width:auto}
+.adv-tag{background:#8e1b16;color:#f6eddd;font-size:calc(34 * var(--k));padding:calc(8 * var(--k)) calc(16 * var(--k));transform:rotate(-3deg);text-shadow:none;border-radius:4px}
+.adv-hero .adv-clip{z-index:6}
+.adv-goat{left:auto;right:calc(36 * var(--k));margin-left:0;width:calc(300 * var(--k));height:calc(300 * var(--k))}
+.adv-intro{color:#4a2a1a}
+/* сетка мешочков */
+.adv-grid{grid-template-columns:repeat(6,1fr);gap:14px}
+.adv-card,.adv-card.wide{grid-column:span 1;height:auto;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#efe3cf;
+ box-shadow:0 6px 18px rgba(74,42,26,.12);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;animation:none}
+.adv-card .bag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.adv-card .tg{position:absolute;right:7%;bottom:6%;width:46%;transform:rotate(var(--r));transform-origin:50% 0;
+ background:#f7ecd6;background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(176,134,84,.12));color:#3b2414;
+ clip-path:polygon(14% 0,86% 0,100% 16%,100% 100%,0 100%,0 16%);padding:15% 7% 8%;display:flex;flex-direction:column;align-items:center;gap:4px;
+ box-shadow:0 4px 10px rgba(74,42,26,.25);text-align:center;filter:drop-shadow(0 3px 5px rgba(74,42,26,.25))}
+.adv-card .tg .ho{position:absolute;left:50%;top:7%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#c9a77a;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.adv-card .tg .nm{position:static;font-family:AdvFira,Impact,sans-serif;font-weight:900;font-size:clamp(22px,2.5cqw,36px);line-height:.9;color:#8e1b16}
+.adv-card .tg .tt{font-family:AdvFira,Impact,sans-serif;font-weight:900;font-size:clamp(10px,.9cqw,13px);line-height:1.05;text-transform:uppercase;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.adv-card .tg .ok{font-family:AdvCaveat,cursive;font-weight:700;font-size:clamp(13px,1.2cqw,18px);color:#4f6a2e;line-height:1}
+.adv-card.opened .bag{filter:saturate(.85) brightness(.97)}
+@media (hover:hover){.adv-card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(74,42,26,.2)}}
+.adv-card:focus-visible{box-shadow:0 0 0 3px #f4ead9,0 0 0 5px #3b2414}
+.adv-sub .adv-subh p{color:#3b2414}
+@container adv (max-width:699px){
+ .adv-ban{height:calc(560 * var(--m));border-radius:14px}
+ .adv-hero .adv-photo{background-position:28% center}
+ .adv-txt{top:calc(48 * var(--m));gap:calc(12 * var(--m));padding:0 calc(16 * var(--m))}
+ .adv-hero .tw{font-size:calc(15 * var(--m))}
+ .adv-hero .adv-h1{font-size:calc(56 * var(--m))}
+ .adv-hand{font-size:calc(28 * var(--m))}
+ .adv-tag{font-size:calc(24 * var(--m))}
+ .adv-hero .adv-clip{display:block}
+ .adv-goat{right:calc(8 * var(--m));width:calc(170 * var(--m));height:calc(170 * var(--m))}
+ .adv-ban.adv-ban2{height:calc(420 * var(--m))}
+ .adv-ban2 .adv-photo{background-position:72% center}
+ .adv-shade.l{background:linear-gradient(180deg,rgba(38,18,6,.6),rgba(38,18,6,.15) 60%,rgba(38,18,6,0))}
+ .adv-txt.l{left:calc(20 * var(--m));top:calc(36 * var(--m));transform:none;width:calc(340 * var(--m))}
+ .adv-ban2 .adv-h1{font-size:calc(52 * var(--m))}
+ .adv-ban2 .adv-hand{font-size:calc(26 * var(--m))}
+ .adv-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .adv-card,.adv-card.wide{height:auto}
+ .adv-card .tg{width:52%}.adv-card .tg .nm{font-size:24px}.adv-card .tg .tt{font-size:10.5px}.adv-card .tg .ok{font-size:15px}
+}
 `;
 
   /* ---------- svg ---------- */
@@ -401,29 +462,13 @@
 
   /* ---------- разметка ---------- */
   function cardHTML(d) {
-    var code = MAP[d - 1], col = COLOR[code[0]], st = stateOf(d), data = DAYS[d] || {};
-    var pat = '', toy = '';
-    if (code === 'g2') pat = '<span class="pat stripes"></span>';
-    if (code === 'w2') pat = '<span class="pat dots"></span>';
-    if (code === 'r2') pat = '<span class="pat img" style="background-image:url(' + IMG + 'zigzag.webp);background-position:0 0"></span>';
-    var t = TOY[code];
-    if (t) toy = '<img class="toy" alt="" loading="lazy" src="' + IMG + t[0] + '.webp" style="right:calc(' + t[1] + ' * var(--u));bottom:calc(' + t[2] + ' * var(--u));width:calc(' + t[3] + ' * var(--u));height:calc(' + t[4] + ' * var(--u))">';
-    var lb, tt;
-    lb = 'тема'; tt = data.topic || 'Подарок ' + d;
+    var st = stateOf(d), data = DAYS[d] || {};
+    var bag = ((d - 1) % 14) + 1, tilt = [-4, 3, -2, 4, -3, 2][d % 6];
     var label = 'Окошко ' + d + ': ' + (data.topic || 'подарок');
-    return '<button type="button" class="adv-card ' + col + ' ' + st + (d > 20 ? ' wide' : '') + '" data-day="' + d + '" id="adv-day-' + d + '" data-topic="' + esc(data.topic || '') + '" aria-label="' + esc(label) + '">' +
-      '<span class="bd">' + pat + toy +
-      '<span class="top"><span class="lb">' + lb + '</span><span class="tt">' + esc(tt) + '</span></span>' +
-      '<span class="nm">' + d + '</span>' +
-      '<span class="ci"></span>' +
-      '<img class="st" alt="" loading="lazy" src="' + IMG + 'stars.webp">' +
-      '<span class="gf"><img alt="" loading="lazy" src="' + IMG + GIFT[col] + '.webp"></span>' +
-      '<span class="ar"' + (col === 'white' ? ' style="color:#2d1710"' : ' style="color:#fbf6ed"') + '>' + (col === 'green' ? SV.arG : SV.arW) + '</span>' +
-      '<span class="pr">жми!</span>' +
-      '</span>' +
-      '<span class="fd">' + SV.fold + '</span>' +
-      '<span class="kt"><img alt="" loading="lazy" src="' + IMG + 'kotik.webp"></span>' +
-      '<span class="ff">' + SV.flap + '</span>' +
+    return '<button type="button" class="adv-card ' + st + '" data-day="' + d + '" id="adv-day-' + d + '" data-topic="' + esc(data.topic || '') + '" aria-label="' + esc(label) + '">' +
+      '<img class="bag" alt="" loading="lazy" src="' + IMG3 + 'bag' + (bag < 10 ? '0' : '') + bag + '.webp">' +
+      '<span class="tg" style="--r:' + tilt + 'deg"><i class="ho"></i><b class="nm">' + d + '</b><span class="tt">' + esc(data.topic || 'Подарок') + '</span>' +
+      (st === 'opened' ? '<span class="ok">открыто</span>' : '') + '</span>' +
       '</button>';
   }
 
@@ -434,47 +479,33 @@
   }
 
   function pageHTML() {
-    var n = daysLeft();
     var cards = ''; for (var d = 1; d <= 24; d++) cards += cardHTML(d);
-    var chips = ''; for (d = 1; d <= 24; d++) chips += '<button type="button" data-go="' + d + '">' + d + '</button>';
     return '<div class="adv-bg"></div><canvas class="adv-dust" aria-hidden="true"></canvas>' +
       '<div class="adv-in">' +
       '<div class="adv-blk">' +
-      '<div class="adv-by"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.site) + '" target="_blank" rel="noopener"><b>vitadi.design</b></a></div>' +
+      '<div class="adv-by"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
       '<section class="adv-ban adv-hero" aria-label="Адвент-календарь дизайнера">' +
+      '<div class="adv-photo" style="background-image:url(' + IMG3 + 'hero.webp)"></div><div class="adv-shade"></div>' +
       '<div class="adv-clip"><div class="adv-goat" aria-hidden="true"></div></div>' +
-      '<div class="adv-stage">' +
-      '<img class="adv-ab adv-tst" alt="" src="' + IMG + 'stars.webp">' +
-      '<img class="adv-ab adv-elka" alt="" src="' + IMG + 'elka.webp">' +
-      '<img class="adv-ab adv-cst" alt="" src="' + IMG + 'stars.webp">' +
-      (CFG.countdown
-        ? '<div class="adv-ab adv-cnt" aria-label="До Нового года ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + '"><span class="cw"><img alt="" src="' + IMG + 'counter.webp"><span class="n">' + n + '</span><span class="w">' + plural(n, 'день', 'дня', 'дней') + '</span></span></div>'
-        : '<div class="adv-ab adv-cnt soon" aria-label="До Нового года осталось немного"><span class="cw"><img alt="" src="' + IMG + 'counter.webp"><span class="n">осталось<br>немного</span></span></div>') +
-      '<img class="adv-ab adv-ded" alt="" src="' + IMG + 'ded.webp">' +
+      '<div class="adv-txt">' +
       '<div class="tw">' + SV.star + '<span>твори волшебство</span>' + SV.star + '</div>' +
       '<h1 class="adv-h1">Адвент-календарь<br>дизайнера</h1>' +
-      '<div class="adv-hand">Нажми на любое окошко, чтобы развернуть.' + SV.hand + SV.handM + '</div>' +
+      '<div class="adv-hand">24 подарка: шаблоны, промпты и дизайн-система</div>' +
       '<div class="adv-tag">Декабрь ' + YEAR + '</div>' +
-      '</div><div class="adv-gifts" aria-hidden="true"></div><canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
-      '<div class="adv-intro"><b>24 подарка для дизайнеров: шаблоны, промпты и дизайн-система.</b><span>Все окошки уже открыты — выбирай любое.</span></div>' +
-      '<div class="adv-days"><h3>Выбери день</h3><div class="row">' + chips + '</div></div>' +
+      '</div><canvas class="adv-fx" aria-hidden="true"></canvas></section></div>' +
+      '<div class="adv-intro"><b>Все окошки уже открыты — выбирай любой мешочек.</b><span>На бирке — номер и тема подарка.</span></div>' +
       '<div class="adv-grid">' + cards + '</div>' +
       '<div class="adv-sub">' +
       '<div class="adv-subh"><p>Анонс каждого окошка выходит роликом.<span class="b"> Подпишись, чтобы не пропустить.</span></p><div class="adv-btns">' +
       '<a class="adv-btn dk" href="' + esc(CFG.vk) + '" target="_blank" rel="noopener">ВКонтакте' + SV.arrow + '</a>' +
       '<a class="adv-btn ol" href="' + esc(CFG.tg) + '" target="_blank" rel="noopener">Telegram' + SV.arrow + '</a></div></div>' +
       '<section class="adv-ban adv-ban2" aria-label="Счастливого Нового года">' +
-      '<div class="adv-clip"><div class="adv-stage">' +
-      '<img class="adv-ab s1" alt="" loading="lazy" src="' + IMG + 'stars.webp"><img class="adv-ab s2" alt="" loading="lazy" src="' + IMG + 'stars.webp">' +
-      '<img class="adv-ab adv-elk2" alt="" loading="lazy" src="' + IMG + 'elka.webp"><div class="adv-ab glow"></div></div></div>' +
-      '<div class="adv-stage">' +
-      '<div class="adv-ab cat"><img alt="" loading="lazy" src="' + IMG + 'cat.webp"></div>' +
-      '<h2 class="adv-h1"><span class="d">Счастливого нового года!</span><span class="m"><span class="a">счастливого</span>нового года!</span></h2>' +
-      '<div class="adv-hand">Пусть все твои мечты сбываются каждый день</div>' +
-      '<img class="adv-ab orn" alt="" loading="lazy" src="' + IMG + 'ornaments.webp?v=3">' +
-      '</div><div class="adv-clip gclip"><div class="adv-goat g2" aria-hidden="true"></div></div><canvas class="adv-fx" aria-hidden="true"></canvas></section>' +
+      '<div class="adv-photo" style="background-image:url(' + IMG3 + 'ban2.webp)"></div><div class="adv-shade l"></div>' +
+      '<div class="adv-txt l"><h2 class="adv-h1">Счастливого<br>нового года!</h2>' +
+      '<div class="adv-hand">Пусть все твои мечты сбываются каждый день</div></div>' +
+      '<canvas class="adv-fx" aria-hidden="true"></canvas></section>' +
       '</div>' +
-      '<footer class="adv-foot"><div class="l"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.site) + '" target="_blank" rel="noopener"><b>vitadi.design</b></a></div>' +
+      '<footer class="adv-foot"><div class="l"><span>Вита, UX/UI-дизайнер</span><a href="' + esc(CFG.tg) + '" target="_blank" rel="noopener"><b>t.me/vitadidesign</b></a></div>' +
       '<a href="' + esc(CFG.privacy) + '">Политика конфиденциальности</a></footer>' +
       '</div>';
   }
@@ -489,7 +520,7 @@
     root.innerHTML = pageHTML();
     host.innerHTML = ''; host.appendChild(root);
     ready = true;
-    bindCards(); bindCal(); initGoat(); initDust(); initDays(); initGifts();
+    bindCards(); initGoat(); initDust(); initDays();
   }
 
   function refresh() {
